@@ -1,0 +1,49 @@
+@font-face { font-family: Barlow; font-weight: 500; font-display: swap; src: url(polices/barlow-condensed-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url(polices/barlow-condensed-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 700; font-display: swap; src: url(polices/barlow-condensed-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 800; font-display: swap; src: url(polices/barlow-condensed-latin-800-normal.woff2) format("woff2"); }
+
+:root { color-scheme: light; --rouge: #e8442e; --noir: #111; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font: 500 1.25rem/1.4 Barlow, "Arial Narrow", sans-serif; color: var(--noir); background: #fff; }
+a { color: inherit; text-underline-offset: .15em; }
+a:focus-visible { outline: 3px solid var(--rouge); outline-offset: 3px; }
+h1 { font-size: 2.75rem; font-weight: 800; line-height: 1; }
+svg { display: block; width: 100%; height: auto; font-family: Barlow, "Arial Narrow", sans-serif; font-weight: 500; fill: var(--noir); }
+svg path { stroke-linejoin: round; stroke-linecap: round; }
+
+nav, main { max-width: 46rem; margin: 0 auto; padding: 1rem; }
+nav { display: flex; justify-content: space-between; }
+nav a { padding: .4rem 0; }
+
+.liste { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1rem; margin-top: 1.5rem; }
+.liste a { display: block; font-size: 1.6rem; font-weight: 700; line-height: 1.1; }
+.liste .forme { max-width: 11rem; margin-bottom: .6rem; }
+
+.texte > * + * { margin-top: 1rem; }
+
+.carte-ecran { margin: 1rem 0; }
+.carte-papier { display: none; }
+.loupes { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 1rem; }
+.infos { margin-top: 2rem; padding: 2.5rem 1rem; border: 2px dashed #999; text-align: center; }
+
+/* La feuille : A4 en largeur, plis à 59,4 / 118,8 / 178,2 / 237,6 mm et à mi-hauteur */
+@page { size: A4 landscape; margin: 0; }
+@media print {
+  nav, .carte-ecran { display: none; }
+  main { max-width: none; margin: 0; padding: 0; }
+  .feuille { position: relative; width: 297mm; height: 209.5mm; overflow: hidden; break-inside: avoid; }
+  .couverture, .infos { position: absolute; left: 0; width: 59.4mm; height: 105mm; padding: 7mm; }
+  .couverture { top: 0; }
+  .couverture h1 { font-size: 13mm; }
+  .infos { top: 104.5mm; margin: 0; border: 0; font-size: 4.5mm; text-align: left; transform: rotate(180deg); }
+  .carte-papier { display: block; position: absolute; left: 59.4mm; top: 0; width: 237.6mm; }
+  /* deux loupes par volet, à 5 mm des plis */
+  .loupes { position: absolute; left: 59.4mm; top: 174mm; width: 237.6mm; display: flex; gap: 0; }
+  .loupes li { flex: none; width: 23.7mm; margin-left: 5mm; }
+  .loupes li:nth-child(even) { margin: 0 5mm 0 2mm; }
+  .loupes-cote .carte-papier { width: 178.2mm; }
+  .loupes-cote .loupes { display: block; left: 237.6mm; top: 0; width: 59.4mm; }
+  .loupes-cote .loupes li { position: absolute; top: 33mm; left: 9.7mm; width: 40mm; margin: 0; }
+  .loupes-cote .loupes li + li { top: 137mm; }
+}

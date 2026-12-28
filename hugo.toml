@@ -1,0 +1,9 @@
+title = "Balades"
+baseURL = "/"
+relativeURLs = true
+locale = "fr"
+disableKinds = ["taxonomy", "term", "rss", "sitemap"]
+
+[outputs]
+home = ["html"]
+section = ["html"]

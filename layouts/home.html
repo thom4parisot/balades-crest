@@ -1,0 +1,11 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+<ul class="liste">
+  {{ range (site.GetPage "/parcours").RegularPages.ByWeight }}
+  <li><a href="{{ .RelPermalink }}">
+    {{ (resources.Get (printf "cartes/%s-forme.svg" .File.ContentBaseName)).Content | safeHTML }}
+    <span>{{ .Title }}</span>
+  </a></li>
+  {{ end }}
+</ul>
+{{ end }}

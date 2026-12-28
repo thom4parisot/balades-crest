@@ -1,0 +1,13 @@
+{{ define "main" }}
+{{ $id := .File.ContentBaseName }}
+<article class="feuille loupes-{{ .Params.loupes }}">
+  <header class="couverture"><h1>{{ .Title }}</h1></header>
+  <div class="carte-ecran">{{ (resources.Get (printf "cartes/%s-ecran.svg" $id)).Content | safeHTML }}</div>
+  <div class="carte-papier">{{ (resources.Get (printf "cartes/%s-papier.svg" $id)).Content | safeHTML }}</div>
+  <ol class="loupes">
+    {{ range $i, $_ := resources.Match (printf "cartes/%s-loupe-*.svg" $id) }}<li>{{ .Content | safeHTML }}</li>
+    {{ end }}
+  </ol>
+  <section class="infos">{{ with .Content }}{{ . }}{{ else }}<p>infos</p>{{ end }}</section>
+</article>
+{{ end }}
