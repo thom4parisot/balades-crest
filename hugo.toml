@@ -1,6 +1,5 @@
 title = "Balades"
-baseURL = "/"
-relativeURLs = true
+baseURL = "https://thom4parisot.github.io/balades-crest/"
 locale = "fr"
 disableKinds = ["taxonomy", "term", "rss", "sitemap"]
 

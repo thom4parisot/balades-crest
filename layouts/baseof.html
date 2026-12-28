@@ -8,7 +8,7 @@
 </head>
 <body>
   <nav>
-    <a href="{{ "/" | relURL }}">{{ site.Title }}</a>
+    <a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
     {{ with site.GetPage "/a-propos" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
   </nav>
   <main>{{ block "main" . }}{{ end }}</main>
